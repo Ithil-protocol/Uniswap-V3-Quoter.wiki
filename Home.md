@@ -21,5 +21,5 @@ The parameters
 * `_fromToken` the source token
 * `_toToken` the destination token
 * `_amount` the amount to obtain (if it's a *sell*, in source tokens, otherwise the destination token amount)
-* `_poolFee` the fee to target, whether a 0.05% 0.3% or 1% pool fee
+* `_poolFee` the fee to target, whether a 0.01%, 0.05% 0.3% or 1% pool fee
 * `secondsAgo` the number of seconds to start counting from, in order to avoid MEV or flash loan manipulation attacks when quoting a swap
