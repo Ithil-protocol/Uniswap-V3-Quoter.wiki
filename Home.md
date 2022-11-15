@@ -8,7 +8,7 @@ The main aim is to create a quoting solution that can be helpful both for the us
 
 # How it works
 
-## Spot quoter
+## Spot quoter
 Here are the details. The pool state is fetched using the UniV3 native view functions like `slot0()`, `liquidity()`, `tickSpacing()` and `fee()`. A SwapState structure is initialised with the fetched data. Since this is a in memory structure, no permanent storage is needed. The current tick is processed and the `SwapState` is modified. When processing the current tick, the `SwapMath` library is used (which only consists of pure functions), while to understand where the tick ends, the `TickBitmap` and `TickMath` libraries are used. Both libraries are directly imported from UniV3 codebase and slightly modified so that no storage is necessary. If the current tick completes the swap, the amount is returned, otherwise the next tick is processed: this logic is wrapped in a while loop and keeps going until the swap amount is filled.
 
 ## Time-averaged quoter
