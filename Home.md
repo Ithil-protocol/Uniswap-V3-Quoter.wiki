@@ -15,7 +15,7 @@ Here are the details. The pool state is fetched using the UniV3 native view func
 To introduce the time component we extended the quoter to add a `fetchState` function that takes as argument a number of seconds to observe: if such parameter is 0, then we get the spot price as result, otherwise the internal storage vector of the specific Uniswap pool is read. Tick and liquidity data is then averaged over the specific ∆t and the previously developed quoter is ran over the new data.  The historical data is then passed to our view quoter as initial state and quoting is then performed as in the spot case. A side addition to the topic, the spot quoter can identify a possible flash loan taking place in the pool, extending the sensing capabilities of this piece of code for actual market manipulation detection.
 
 # Integration
-To use this quoter in your project, import the `IQuoter` interface from the homonym file and use the `estimateMaxSwapUniswapV3` or the `estimateMinSwapUniswapV3` functions accordingly, depending on whether you want to quote a *buy* or a *sell*.
+To use this quoter in your project, import the `IQuoter` interface from the homonym file and use the `estimateAmountOut` or the `estimateAmountIn` functions accordingly, depending on whether you want to quote a *buy* or a *sell*.
 
 The parameters
 * `_fromToken` the source token
